@@ -16,6 +16,7 @@ import {
 import { Input } from "@/components/ui/input"
 
 import { searchRepositories } from "@/app/api/searchRepository"
+import { searchRepositoryProps } from "@/types/searchRepository"
 
 const formSchema = z.object({
   repositoryName: z.string().min(1, {
@@ -24,7 +25,7 @@ const formSchema = z.object({
 })
 
 export function SearchFormAndResult() {
-  const [searchResult, setSearchResult] = useState<any>(null)
+  const [searchResult, setSearchResult] = useState<searchRepositoryProps | null>(null)
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -46,7 +47,7 @@ export function SearchFormAndResult() {
             control={form.control}
             name="repositoryName"
             render={({ field }) => (
-              <FormItem className="w-[70%] mb-0">
+              <FormItem className="w-[75%] mb-0">
                 <FormControl>
                   <Input placeholder="リポジトリ名を入力してください" {...field} />
                 </FormControl>
@@ -61,8 +62,8 @@ export function SearchFormAndResult() {
       {searchResult && (
         <div className="mt-8">
           <ul>
-            {searchResult.items?.map((repo: any) => (
-              <li key={repo.id}>
+            {searchResult.items?.map((repo: searchRepositoryProps["items"][number]) => (
+              <li key={repo.id} className="mb-4">
                 <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className="underline">
                   {repo.full_name}
                 </a>
